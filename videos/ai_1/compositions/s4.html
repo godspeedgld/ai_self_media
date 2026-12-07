@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+  @font-face { font-family: "HFZh"; src: local("Microsoft YaHei"), local("微软雅黑"); }
+  #root { position: absolute; inset: 0; background: #0A0F1A; color: #E6EDF3; font-family: "HFZh", "Noto Sans JP", sans-serif; overflow: hidden; }
+  .grid { position: absolute; inset: 0; opacity: 0.55;
+    background-image: linear-gradient(rgba(76,201,240,0.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(76,201,240,0.05) 1px, transparent 1px);
+    background-size: 96px 96px; }
+  .glowA { position: absolute; width: 1200px; height: 1200px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(76,201,240,0.11), transparent 62%); left: -380px; top: -420px; }
+  .glowB { position: absolute; width: 1000px; height: 1000px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,185,66,0.075), transparent 62%); right: -300px; bottom: -360px; }
+  .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(3,6,12,0.55) 100%); }
+  .frame { position: absolute; inset: 28px; border: 1px solid rgba(76,201,240,0.14); pointer-events: none; }
+  .kicker { position: absolute; left: 110px; top: 92px; font-size: 28px; letter-spacing: 0.18em; color: #4CC9F0; font-weight: 700; }
+  .title { position: absolute; left: 110px; right: 110px; top: 142px; font-size: 64px; line-height: 1.2; font-weight: 900; color: #E6EDF3; }
+  .sub { position: absolute; left: 112px; right: 110px; top: 238px; font-size: 30px; color: #8B98A9; }
+  .card { position: absolute; background: rgba(17,26,43,0.8); border: 1px solid rgba(76,201,240,0.18);
+    border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+  .num { font-family: "JetBrains Mono", "Consolas", monospace; font-variant-numeric: tabular-nums; }
+  .gold { color: #F4B942; } .cyan { color: #4CC9F0; } .red { color: #EF476F; }
+  .green { color: #06D6A0; } .dim { color: #8B98A9; }
+</style>
+      <div id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+
+        <div class="grid" data-layout-ignore></div>
+        <div class="glowA" id="ga" data-layout-ignore></div>
+        <div class="glowB" id="gb" data-layout-ignore></div>
+        <div class="vig" data-layout-ignore></div>
+        <div class="frame" data-layout-ignore></div>
+        <div class="clip" id="s4-main" data-start="0" data-duration="17.4" data-track-index="0">
+          <div class="kicker" id="s4-kicker">折旧周期</div>
+          <div class="title" id="s4-title">算力中心怎么<span class="cyan">折旧</span>？</div>
+          <div class="sub" id="s4-sub">通用算法：乐观 5 年，保守 3–4 年，放宽到 8 年</div>
+          <div id="s4-axis" style="position:absolute; left:260px; top:618px; width:1400px; height:3px; background:rgba(230,237,243,0.32); opacity:0;" data-layout-ignore></div>
+          <div id="s4-band" style="position:absolute; left:750px; top:600px; width:630px; height:40px; background:rgba(76,201,240,0.10); border-radius:8px; opacity:0;" data-layout-ignore></div>
+          <div class="num" id="s4-t0" style="position:absolute; left:250px; top:646px; font-size:28px; color:#8B98A9; opacity:0;">0 年</div>
+          <div class="num" id="s4-t2" style="position:absolute; left:522px; top:646px; font-size:28px; color:#8B98A9; opacity:0;">2</div>
+          <div class="num" id="s4-t4" style="position:absolute; left:794px; top:646px; font-size:28px; color:#8B98A9; opacity:0;">4</div>
+          <div class="num" id="s4-t6" style="position:absolute; left:1066px; top:646px; font-size:28px; color:#8B98A9; opacity:0;">6</div>
+          <div class="num" id="s4-t8" style="position:absolute; left:1338px; top:646px; font-size:28px; color:#8B98A9; opacity:0;">8</div>
+          <div class="num" id="s4-t10" style="position:absolute; left:1600px; top:646px; font-size:28px; color:#8B98A9; opacity:0;">10 年</div>
+          <div class="card" id="s4-m5" style="left:820px; top:430px; width:280px; height:150px; padding:20px 26px; opacity:0;">
+            <div class="num" style="font-size:46px; font-weight:700; color:#06D6A0;">5 年</div>
+            <div style="font-size:28px; color:#8B98A9; margin-top:4px;">乐观</div>
+          </div>
+          <div class="card" id="s4-m34" style="left:560px; top:700px; width:300px; height:150px; padding:20px 26px; opacity:0;">
+            <div class="num" style="font-size:46px; font-weight:700; color:#F4B942;">3–4 年</div>
+            <div style="font-size:28px; color:#8B98A9; margin-top:4px;">不乐观</div>
+          </div>
+          <div class="card" id="s4-m8" style="left:1240px; top:430px; width:280px; height:150px; padding:20px 26px; opacity:0;">
+            <div class="num" style="font-size:46px; font-weight:700; color:#EF476F;">8 年</div>
+            <div style="font-size:28px; color:#8B98A9; margin-top:4px;">放宽算</div>
+          </div>
+        </div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+
+        tl.fromTo("#s4-kicker", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+        tl.fromTo("#s4-title", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 0.25);
+        tl.fromTo("#s4-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.6);
+        tl.fromTo("#s4-axis", { opacity: 0, scaleX: 0.1 }, { opacity: 1, scaleX: 1, duration: 0.7, ease: "power3.out", transformOrigin: "left center" }, 1.2);
+        ["#s4-t0","#s4-t2","#s4-t4","#s4-t6","#s4-t8","#s4-t10"].forEach((s) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power1.out" }, 1.6));
+        tl.fromTo("#s4-band", { opacity: 0, scaleX: 0.5 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power2.out", transformOrigin: "left center" }, 2.2);
+        tl.fromTo("#s4-m5", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 7.4);
+        tl.fromTo("#s4-m34", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 8.8);
+        tl.fromTo("#s4-m8", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 11.7);
+        tl.fromTo("#ga", { x: 0, y: 0 }, { x: 90, y: 50, duration: 17.4, ease: "none" }, 0);
+        tl.fromTo("#gb", { x: 0, y: 0 }, { x: -110, y: -60, duration: 17.4, ease: "none" }, 0);
+        window.__timelines["s4"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

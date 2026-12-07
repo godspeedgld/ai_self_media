@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+  @font-face { font-family: "HFZh"; src: local("Microsoft YaHei"), local("微软雅黑"); }
+  #root { position: absolute; inset: 0; background: #0A0F1A; color: #E6EDF3; font-family: "HFZh", "Noto Sans JP", sans-serif; overflow: hidden; }
+  .grid { position: absolute; inset: 0; opacity: 0.55;
+    background-image: linear-gradient(rgba(76,201,240,0.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(76,201,240,0.05) 1px, transparent 1px);
+    background-size: 96px 96px; }
+  .glowA { position: absolute; width: 1200px; height: 1200px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(76,201,240,0.11), transparent 62%); left: -380px; top: -420px; }
+  .glowB { position: absolute; width: 1000px; height: 1000px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,185,66,0.075), transparent 62%); right: -300px; bottom: -360px; }
+  .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(3,6,12,0.55) 100%); }
+  .frame { position: absolute; inset: 28px; border: 1px solid rgba(76,201,240,0.14); pointer-events: none; }
+  .kicker { position: absolute; left: 110px; top: 92px; font-size: 28px; letter-spacing: 0.18em; color: #4CC9F0; font-weight: 700; }
+  .title { position: absolute; left: 110px; right: 110px; top: 142px; font-size: 64px; line-height: 1.2; font-weight: 900; color: #E6EDF3; }
+  .sub { position: absolute; left: 112px; right: 110px; top: 238px; font-size: 30px; color: #8B98A9; }
+  .card { position: absolute; background: rgba(17,26,43,0.8); border: 1px solid rgba(76,201,240,0.18);
+    border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+  .num { font-family: "JetBrains Mono", "Consolas", monospace; font-variant-numeric: tabular-nums; }
+  .gold { color: #F4B942; } .cyan { color: #4CC9F0; } .red { color: #EF476F; }
+  .green { color: #06D6A0; } .dim { color: #8B98A9; }
+</style>
+      <div id="root" data-composition-id="s2" data-width="1920" data-height="1080">
+
+        <div class="grid" data-layout-ignore></div>
+        <div class="glowA" id="ga" data-layout-ignore></div>
+        <div class="glowB" id="gb" data-layout-ignore></div>
+        <div class="vig" data-layout-ignore></div>
+        <div class="frame" data-layout-ignore></div>
+        <div class="clip" id="s2-main" data-start="0" data-duration="17.4" data-track-index="0">
+          <div class="kicker" id="s2-kicker">成本端</div>
+          <div class="title" id="s2-title">成本端，就看<span class="cyan">两条尺子</span></div>
+          <div class="sub" id="s2-sub">固定成本 · 边际成本</div>
+          <div id="s2-eq" style="position:absolute; left:0; right:0; top:470px; text-align:center; font-size:64px; font-weight:900; opacity:0;">供给端 <span class="cyan">=</span> 成本端</div>
+          <div id="s2-axis" style="position:absolute; left:150px; top:352px; width:1620px; height:2px; background:linear-gradient(90deg, rgba(76,201,240,0.6), rgba(76,201,240,0.08)); opacity:0;" data-layout-ignore></div>
+          <div class="card" id="s2-fixed" style="left:150px; top:430px; width:780px; height:310px; padding:40px 48px; opacity:0;">
+            <div style="font-size:28px; letter-spacing:0.14em; color:#F4B942; font-weight:700;">第一把尺</div>
+            <div style="font-size:58px; font-weight:900; margin-top:8px;">固定成本</div>
+            <div style="font-size:28px; color:#8B98A9; margin-top:14px;">固定资产投资 · 算力中心</div>
+            <div style="font-size:30px; margin-top:26px; color:#E6EDF3;">先花一大笔，再慢慢摊</div>
+          </div>
+          <div class="card" id="s2-marginal" style="left:990px; top:430px; width:780px; height:310px; padding:40px 48px; opacity:0;">
+            <div style="font-size:28px; letter-spacing:0.14em; color:#4CC9F0; font-weight:700;">第二把尺</div>
+            <div style="font-size:58px; font-weight:900; margin-top:8px;">边际成本</div>
+            <div style="font-size:28px; color:#8B98A9; margin-top:14px;">每多一个用户 / 一次调用</div>
+            <div style="font-size:30px; margin-top:26px; color:#E6EDF3;">每多做一笔，多花多少</div>
+          </div>
+          <div id="s2-hl" style="position:absolute; left:978px; top:418px; width:804px; height:334px; border:2px solid rgba(76,201,240,0.6); border-radius:24px; opacity:0;" data-layout-ignore></div>
+        </div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+
+        tl.fromTo("#s2-kicker", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+        tl.fromTo("#s2-title", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 0.25);
+        tl.fromTo("#s2-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.4);
+        tl.fromTo("#s2-eq", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 1.2);
+        tl.to("#s2-eq", { opacity: 0, duration: 0.35, ease: "power2.in" }, 11.2);
+        tl.fromTo("#s2-axis", { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.6, ease: "power3.out", transformOrigin: "left center" }, 0.8);
+        tl.fromTo("#s2-fixed", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 12.4);
+        tl.fromTo("#s2-marginal", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 14.0);
+        tl.fromTo("#s2-hl", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 15.4);
+        tl.fromTo("#ga", { x: 0, y: 0 }, { x: 90, y: 50, duration: 17.4, ease: "none" }, 0);
+        tl.fromTo("#gb", { x: 0, y: 0 }, { x: -110, y: -60, duration: 17.4, ease: "none" }, 0);
+        window.__timelines["s2"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

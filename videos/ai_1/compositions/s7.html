@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+  @font-face { font-family: "HFZh"; src: local("Microsoft YaHei"), local("微软雅黑"); }
+  #root { position: absolute; inset: 0; background: #0A0F1A; color: #E6EDF3; font-family: "HFZh", "Noto Sans JP", sans-serif; overflow: hidden; }
+  .grid { position: absolute; inset: 0; opacity: 0.55;
+    background-image: linear-gradient(rgba(76,201,240,0.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(76,201,240,0.05) 1px, transparent 1px);
+    background-size: 96px 96px; }
+  .glowA { position: absolute; width: 1200px; height: 1200px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(76,201,240,0.11), transparent 62%); left: -380px; top: -420px; }
+  .glowB { position: absolute; width: 1000px; height: 1000px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,185,66,0.075), transparent 62%); right: -300px; bottom: -360px; }
+  .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(3,6,12,0.55) 100%); }
+  .frame { position: absolute; inset: 28px; border: 1px solid rgba(76,201,240,0.14); pointer-events: none; }
+  .kicker { position: absolute; left: 110px; top: 92px; font-size: 28px; letter-spacing: 0.18em; color: #4CC9F0; font-weight: 700; }
+  .title { position: absolute; left: 110px; right: 110px; top: 142px; font-size: 64px; line-height: 1.2; font-weight: 900; color: #E6EDF3; }
+  .sub { position: absolute; left: 112px; right: 110px; top: 238px; font-size: 30px; color: #8B98A9; }
+  .card { position: absolute; background: rgba(17,26,43,0.8); border: 1px solid rgba(76,201,240,0.18);
+    border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+  .num { font-family: "JetBrains Mono", "Consolas", monospace; font-variant-numeric: tabular-nums; }
+  .gold { color: #F4B942; } .cyan { color: #4CC9F0; } .red { color: #EF476F; }
+  .green { color: #06D6A0; } .dim { color: #8B98A9; }
+</style>
+      <div id="root" data-composition-id="s7" data-width="1920" data-height="1080">
+
+        <div class="grid" data-layout-ignore></div>
+        <div class="glowA" id="ga" data-layout-ignore></div>
+        <div class="glowB" id="gb" data-layout-ignore></div>
+        <div class="vig" data-layout-ignore></div>
+        <div class="frame" data-layout-ignore></div>
+        <div class="clip" id="s7-main" data-start="0" data-duration="14.0" data-track-index="0">
+          <div class="kicker" id="s7-kicker">周期理论</div>
+          <div class="title" id="s7-title">你在周期的<span class="gold">哪个位置</span>？</div>
+          <div class="sub" id="s7-sub">康波 60 年 · 信贷周期 · 库存 3–5 年</div>
+          <div id="s7-l1" style="position:absolute; left:150px; top:430px; font-size:30px; color:#8B98A9; opacity:0;">康波周期</div>
+          <div id="s7-b1" style="position:absolute; left:480px; top:438px; width:1180px; height:38px; border-radius:8px; background:linear-gradient(90deg, rgba(244,185,66,0.85), rgba(244,185,66,0.2)); opacity:0;" data-layout-ignore></div>
+          <div id="s7-v1" style="position:absolute; left:1580px; top:414px; font-size:34px; color:#F4B942; font-weight:700; opacity:0;">60 年</div>
+          <div id="s7-l2" style="position:absolute; left:150px; top:550px; font-size:30px; color:#8B98A9; opacity:0;">信贷周期</div>
+          <div id="s7-b2" style="position:absolute; left:480px; top:558px; width:620px; height:38px; border-radius:8px; background:linear-gradient(90deg, rgba(76,201,240,0.85), rgba(76,201,240,0.2)); opacity:0;" data-layout-ignore></div>
+          <div id="s7-l3" style="position:absolute; left:150px; top:670px; font-size:30px; color:#8B98A9; opacity:0;">库存周期</div>
+          <div id="s7-b3" style="position:absolute; left:480px; top:678px; width:170px; height:38px; border-radius:8px; background:linear-gradient(90deg, rgba(6,214,160,0.9), rgba(6,214,160,0.35)); opacity:0;" data-layout-ignore></div>
+          <div id="s7-v3" style="position:absolute; left:670px; top:670px; font-size:30px; color:#06D6A0; font-weight:700; opacity:0;">3–5 年</div>
+        </div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+
+        tl.fromTo("#s7-kicker", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+        tl.fromTo("#s7-title", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 0.25);
+        tl.fromTo("#s7-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.4);
+        tl.fromTo("#s7-l3", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, 1.3);
+        tl.fromTo("#s7-b3", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power3.out", transformOrigin: "left center" }, 1.4);
+        tl.fromTo("#s7-l2", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, 2.2);
+        tl.fromTo("#s7-b2", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.6, ease: "power3.out", transformOrigin: "left center" }, 2.3);
+        tl.fromTo("#s7-l1", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, 5.9);
+        tl.fromTo("#s7-b1", { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.8, ease: "power3.out", transformOrigin: "left center" }, 6.0);
+        tl.fromTo("#s7-v1", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" }, 7.0);
+        tl.fromTo("#s7-v3", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" }, 11.8);
+        tl.fromTo("#ga", { x: 0, y: 0 }, { x: 90, y: 50, duration: 14, ease: "none" }, 0);
+        tl.fromTo("#gb", { x: 0, y: 0 }, { x: -110, y: -60, duration: 14, ease: "none" }, 0);
+        window.__timelines["s7"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

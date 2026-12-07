@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+  <head><meta charset="UTF-8" /></head>
+  <body>
+    <template>
+      <style>
+  @font-face { font-family: "HFZh"; src: local("Microsoft YaHei"), local("微软雅黑"); }
+  #root { position: absolute; inset: 0; background: #0A0F1A; color: #E6EDF3; font-family: "HFZh", "Noto Sans JP", sans-serif; overflow: hidden; }
+  .grid { position: absolute; inset: 0; opacity: 0.55;
+    background-image: linear-gradient(rgba(76,201,240,0.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(76,201,240,0.05) 1px, transparent 1px);
+    background-size: 96px 96px; }
+  .glowA { position: absolute; width: 1200px; height: 1200px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(76,201,240,0.11), transparent 62%); left: -380px; top: -420px; }
+  .glowB { position: absolute; width: 1000px; height: 1000px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,185,66,0.075), transparent 62%); right: -300px; bottom: -360px; }
+  .vig { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(3,6,12,0.55) 100%); }
+  .frame { position: absolute; inset: 28px; border: 1px solid rgba(76,201,240,0.14); pointer-events: none; }
+  .kicker { position: absolute; left: 110px; top: 92px; font-size: 28px; letter-spacing: 0.18em; color: #4CC9F0; font-weight: 700; }
+  .title { position: absolute; left: 110px; right: 110px; top: 142px; font-size: 64px; line-height: 1.2; font-weight: 900; color: #E6EDF3; }
+  .sub { position: absolute; left: 112px; right: 110px; top: 238px; font-size: 30px; color: #8B98A9; }
+  .card { position: absolute; background: rgba(17,26,43,0.8); border: 1px solid rgba(76,201,240,0.18);
+    border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+  .num { font-family: "JetBrains Mono", "Consolas", monospace; font-variant-numeric: tabular-nums; }
+  .gold { color: #F4B942; } .cyan { color: #4CC9F0; } .red { color: #EF476F; }
+  .green { color: #06D6A0; } .dim { color: #8B98A9; }
+</style>
+      <div id="root" data-composition-id="s9" data-width="1920" data-height="1080">
+
+        <div class="grid" data-layout-ignore></div>
+        <div class="glowA" id="ga" data-layout-ignore></div>
+        <div class="glowB" id="gb" data-layout-ignore></div>
+        <div class="vig" data-layout-ignore></div>
+        <div class="frame" data-layout-ignore></div>
+        <div class="clip" id="s9-main" data-start="0" data-duration="14.3" data-track-index="0">
+          <div class="kicker" id="s9-kicker">小结</div>
+          <div class="title" id="s9-title">AI：<span class="gold">重资产、高风险</span></div>
+          <div class="sub" id="s9-sub">折旧 3–5 年，回本压力大</div>
+          <div class="card" id="s9-t1" style="left:220px; top:430px; width:440px; height:170px; padding:24px 34px; opacity:0;">
+            <div style="font-size:40px; font-weight:900;">重资产</div>
+            <div style="font-size:28px; color:#8B98A9; margin-top:8px;">算力中心、电力、显卡</div>
+          </div>
+          <div class="card" id="s9-t2" style="left:740px; top:430px; width:440px; height:170px; padding:24px 34px; opacity:0; border-color:rgba(239,71,111,0.45);">
+            <div style="font-size:40px; font-weight:900; color:#EF476F;">高风险</div>
+            <div style="font-size:28px; color:#8B98A9; margin-top:8px;">折旧短，回本压力大</div>
+          </div>
+          <div class="card" id="s9-t3" style="left:1260px; top:430px; width:440px; height:170px; padding:24px 34px; opacity:0; border-color:rgba(76,201,240,0.45);">
+            <div style="font-size:40px; font-weight:900; color:#4CC9F0;">3–5 年</div>
+            <div style="font-size:28px; color:#8B98A9; margin-top:8px;">很快就要换新</div>
+          </div>
+          <div id="s9-arrow" style="position:absolute; left:600px; top:700px; width:720px; height:110px; border:2px solid rgba(76,201,240,0.5); border-radius:18px; display:flex; align-items:center; justify-content:center; opacity:0;" data-layout-ignore>
+            <div style="font-size:38px; color:#4CC9F0; font-weight:700;">再看边际成本 →</div>
+          </div>
+        </div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+
+        tl.fromTo("#s9-kicker", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+        tl.fromTo("#s9-title", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 0.25);
+        tl.fromTo("#s9-sub", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.4);
+        tl.fromTo("#s9-t1", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 6.2);
+        tl.fromTo("#s9-t2", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 7.9);
+        tl.fromTo("#s9-t3", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 8.4);
+        tl.fromTo("#s9-arrow", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 11.4);
+        tl.fromTo("#ga", { x: 0, y: 0 }, { x: 90, y: 50, duration: 14.3, ease: "none" }, 0);
+        tl.fromTo("#gb", { x: 0, y: 0 }, { x: -110, y: -60, duration: 14.3, ease: "none" }, 0);
+        window.__timelines["s9"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

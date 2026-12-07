@@ -84,9 +84,16 @@ htmlcov/
 # 视频工程生成物与原始素材
 videos/*/renders/
 videos/*/.hyperframes/
+videos/*/.thumbnails/
+
+# 录音素材（含 records 子目录）
+records/**/*.mp3
+records/**/*.m4a
+records/**/*.mp4
+records/**/*.wav
 records/*.m4a
 records/*.mp4
+records/*.mp3
 
 # 模型权重文件一律不进 git
 *.safetensors
-records/*.mp3
