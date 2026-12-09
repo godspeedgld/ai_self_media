@@ -97,3 +97,6 @@ records/*.mp3
 
 # 模型权重文件一律不进 git
 *.safetensors
+
+# 技能生成的分集工程（本地保留）
+/shows/
