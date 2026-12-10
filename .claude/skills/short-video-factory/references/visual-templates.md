@@ -54,9 +54,12 @@
 
 - 缺 `visual` 或未知 `template`：按 beat 类型回退
   - hook → hook_card
-  - conflict / twist → two_forces
+  - context → compare_bars
+  - side_a / side_b / conflict / twist → two_forces
+  - escalation → wave_cycle
   - resolution → data_chart
-  - bridge → bridge_card
+  - cta / bridge → bridge_card
   - 其他 → hook_card
+- `cta` 类型的 bridge_card 会显示"评论区 → 你怎么看"，不是"下一集"。
 - 缺 `title`：用 `beat.line` 截断
 - 缺 `markers`：用起点/终点两个默认标记

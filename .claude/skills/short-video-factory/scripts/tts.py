@@ -56,6 +56,17 @@ def tx(t):
     return f"{m}:{t - m * 60:04.1f}"
 
 
+DEFAULT_STYLE = "用沉稳有力、语速偏快的财经解说语气，吐字清晰，句尾干脆，不要拖音<|endofprompt|>"
+PUNCH_FILTER = (
+    "highpass=f=80,"
+    "equalizer=f=300:t=q:w=1:g=-2,"
+    "equalizer=f=3200:t=q:w=1.1:g=3,"
+    "acompressor=threshold=-18dB:ratio=3:attack=5:release=80:makeup=2,"
+    "alimiter=limit=0.95,"
+    "loudnorm=I=-16:TP=-1.5:LRA=7"
+)
+
+
 def split_line(text: str, max_chars: int = 18):
     """Split the reviewed script line at punctuation, then cap length."""
     text = clean_caption(text)
@@ -127,9 +138,11 @@ def main():
     ap.add_argument("--show", required=True)
     ap.add_argument("--episode", required=True)
     ap.add_argument("--ref-voice", default=str(DEFAULT_REF_VOICE))
-    ap.add_argument("--ref-text", default="", help="cross-lingual 模式不使用；保留兼容")
-    ap.add_argument("--voice-mode", choices=["clone", "neutral"], default="clone")
+    ap.add_argument("--ref-text", default="", help="clone/instruct 模式不使用；保留兼容")
+    ap.add_argument("--voice-mode", choices=["clone", "instruct", "neutral"], default="instruct")
+    ap.add_argument("--style", default=DEFAULT_STYLE, help="instruct/neutral 模式的风格指令")
     ap.add_argument("--speed", type=float, default=1.0)
+    ap.add_argument("--no-punch", action="store_true", help="关闭 EQ + 压缩 + 限幅")
     ap.add_argument("--verify", action="store_true", help="生成后再用 whisper 回听一遍")
     args = ap.parse_args()
 
@@ -176,8 +189,12 @@ def main():
         text = beat["line"].strip()
         chunks = []
         try:
-            # cross-lingual：只吃参考音，不喂参考文稿；短句不会把参考音尾词带进输出
-            gen = model.inference_cross_lingual(text, str(ref_voice), speed=args.speed)
+            if args.voice_mode == "clone":
+                # cross-lingual：只吃参考音，不喂参考文稿；短句不会把参考音尾词带进输出
+                gen = model.inference_cross_lingual(text, str(ref_voice), speed=args.speed)
+            else:
+                # instruct2：参考音定音色，自然语言指令定风格（沉稳/语速/句尾）
+                gen = model.inference_instruct2(text, args.style, str(ref_voice), speed=args.speed)
             for j in gen:
                 chunks.append(j["tts_speech"].detach().cpu())
         except Exception as e:
@@ -197,21 +214,34 @@ def main():
 
     if pieces:
         pieces = pieces[:-1]
+    tail = 1.5
+    pieces.append(np.zeros(int(sr * tail), dtype=np.float32))
     voice_raw = audio_dir / "voice_raw.wav"
     sf.write(str(voice_raw), np.concatenate(pieces), sr)
+    episode["total_duration"] = round(beats[-1]["audio"]["end"] + tail, 3)
 
     print("[4/4] 响度归一 + 按脚本生成字幕…")
     voice = audio_dir / "voice.wav"
+    voice_clean = audio_dir / "voice_clean.wav"
     subprocess.run(
         ["ffmpeg", "-y", "-v", "error", "-i", str(voice_raw),
-         "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", str(sr), "-ac", "1", str(voice)],
+         "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", str(sr), "-ac", "1", str(voice_clean)],
         check=True,
     )
+    if not args.no_punch:
+        print("      punch: EQ + 压缩 + 限幅")
+        subprocess.run(
+            ["ffmpeg", "-y", "-v", "error", "-i", str(voice_clean), "-af", PUNCH_FILTER,
+             "-ar", str(sr), "-ac", "1", str(voice)],
+            check=True,
+        )
+    else:
+        voice.write_bytes(voice_clean.read_bytes())
 
     captions = build_captions(beats)
     (epdir / "captions.json").write_text(json.dumps(captions, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    review = [f"# 字幕审核 — {args.episode}", "", f"- 音频：`audio/voice.wav`（{cursor:.1f}s）", f"- 字幕组数：{len(captions)}", ""]
+    review = [f"# 字幕审核 — {args.episode}", "", f"- 音频：`audio/voice.wav`（{episode['total_duration']:.1f}s）", f"- 字幕组数：{len(captions)}", ""]
     for c in captions:
         review.append(f"- `{tx(c['start'])}–{tx(c['end'])}` {c['text']}")
     (epdir / "captions-review.md").write_text("\n".join(review), encoding="utf-8")

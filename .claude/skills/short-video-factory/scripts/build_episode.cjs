@@ -31,6 +31,7 @@ const voiceDst = path.join(epdir, "assets", "voice.wav");
 if (fs.existsSync(voiceSrc) && voiceSrc !== voiceDst) fs.copyFileSync(voiceSrc, voiceDst);
 
 const total = Math.max(
+  Number(episode.total_duration) || 0,
   beats[beats.length - 1].audio.end || 0,
   captions.length ? captions[captions.length - 1].end : 0
 );
@@ -288,14 +289,16 @@ function tplQuoteCard(beat, idx) {
 
 function tplBridgeCard(beat, idx) {
   const { v, kicker } = head(beat, idx);
-  const title = v.title || clampText(beat.line, 24);
-  const next = v.next || beat.open_loop || "";
+  const isCta = beat.type === "cta";
+  const title = isCta ? "你怎么看？" : (v.title || clampText(beat.line, 24));
+  const cardText = isCta ? (v.title || beat.line || "") : (v.next || beat.open_loop || "");
+  const prefix = isCta ? "评论区" : "下一集";
   return {
     body: `
           <div class="kicker" id="kicker">${esc(kicker)}</div>
           <div class="title" id="title" style="font-size:${titleSize(title)}px;">${esc(title)}</div>
           <div class="card anim" style="left:300px; right:300px; top:430px; height:230px; padding:40px 50px; border-color:rgba(244,185,66,0.5); display:flex; align-items:center;">
-            <div style="font-size:44px; font-weight:900; color:#F4B942;">下一集 → ${esc(next)}</div>
+            <div style="font-size:44px; font-weight:900; color:#F4B942;">${prefix} → ${esc(cardText)}</div>
           </div>`,
     js: `
         tl.fromTo("#kicker", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.1);
@@ -317,9 +320,11 @@ const TEMPLATES = {
 
 const fallbackForType = (type) => {
   if (type === "hook") return "hook_card";
-  if (type === "conflict" || type === "twist") return "two_forces";
+  if (type === "context") return "compare_bars";
+  if (type === "side_a" || type === "side_b" || type === "conflict" || type === "twist") return "two_forces";
+  if (type === "escalation") return "wave_cycle";
   if (type === "resolution") return "data_chart";
-  if (type === "bridge") return "bridge_card";
+  if (type === "cta" || type === "bridge") return "bridge_card";
   return "hook_card";
 };
 

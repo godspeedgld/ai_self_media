@@ -64,8 +64,12 @@ def main():
 
     p = sub.add_parser("plan")
     p.add_argument("--show", required=True)
-    p.add_argument("--episodes", type=int, default=6)
+    p.add_argument("--topics", type=int, default=3)
+    p.add_argument("--scripts-per-topic", type=int, default=1)
     p.add_argument("--minutes", type=int, default=1, choices=[1, 2])
+    p.add_argument("--audiences", default=None)
+    p.add_argument("--life-events", default=None)
+    p.add_argument("--events", default=None)
     p.add_argument("--temperature", type=float, default=0.7)
 
     p = sub.add_parser("tts")
@@ -73,14 +77,28 @@ def main():
     p.add_argument("--episode", required=True)
     p.add_argument("--ref-voice", default=str(DEFAULT_REF_VOICE))
     p.add_argument("--ref-text", default=None)
-    p.add_argument("--voice-mode", choices=["clone", "neutral"], default="clone")
+    p.add_argument("--voice-mode", choices=["clone", "instruct", "neutral"], default="instruct")
+    p.add_argument("--style", default=None)
     p.add_argument("--speed", type=float, default=1.0)
+    p.add_argument("--no-punch", action="store_true")
 
     p = sub.add_parser("build")
     p.add_argument("--show", required=True)
     p.add_argument("--episode", required=True)
 
     p = sub.add_parser("render")
+    p.add_argument("--show", required=True)
+    p.add_argument("--episode", required=True)
+
+    p = sub.add_parser("description")
+    p.add_argument("--show", required=True)
+    p.add_argument("--episode", required=True)
+
+    p = sub.add_parser("cover")
+    p.add_argument("--show", required=True)
+    p.add_argument("--episode", required=True)
+
+    p = sub.add_parser("summary")
     p.add_argument("--show", required=True)
     p.add_argument("--episode", required=True)
 
@@ -94,12 +112,24 @@ def main():
             cmd += ["--show", args.show]
         run(cmd)
     elif args.cmd == "plan":
-        run([PYTHON, HERE / "script_factory.py", "--show", args.show, "--episodes", args.episodes,
-             "--minutes", args.minutes, "--temperature", args.temperature])
-        print("\n【闸门 1】先看 script-review.md，确认脚本后再跑 tts。")
+        cmd = [PYTHON, HERE / "script_factory.py", "--show", args.show, "--topics", args.topics,
+               "--scripts-per-topic", args.scripts_per_topic, "--minutes", args.minutes,
+               "--temperature", args.temperature]
+        if args.audiences:
+            cmd += ["--audiences", args.audiences]
+        if args.life_events:
+            cmd += ["--life-events", args.life_events]
+        if args.events:
+            cmd += ["--events", args.events]
+        run(cmd)
+        print("\n【闸门 1】先看 topics-review.md，确认选题和脚本后再跑 tts。")
     elif args.cmd == "tts":
         cmd = [PYTHON, HERE / "tts.py", "--show", args.show, "--episode", args.episode,
                "--ref-voice", args.ref_voice, "--voice-mode", args.voice_mode, "--speed", args.speed]
+        if args.style:
+            cmd += ["--style", args.style]
+        if args.no_punch:
+            cmd += ["--no-punch"]
         if args.ref_text:
             cmd += ["--ref-text", args.ref_text]
         run(cmd)
@@ -112,7 +142,19 @@ def main():
         epdir = Path(args.show).resolve() / "episodes" / args.episode
         run([npx(), "--yes", "hyperframes@0.9.7", "check"], cwd=epdir)
         run([npx(), "--yes", "hyperframes@0.9.7", "render"], cwd=epdir)
+        run([PYTHON, HERE / "description.py", "--show", args.show, "--episode", args.episode])
+        run(["node", HERE / "cover.cjs", "--show", args.show, "--episode", args.episode])
+        run([PYTHON, HERE / "summary.py", "--show", args.show, "--episode", args.episode])
         print(f"\n产物在 {epdir / 'renders'}")
+        print(f"作品描述：{epdir / 'description.md'}")
+        print(f"封面：{epdir / 'cover.png'} / {epdir / 'cover_16x9.png'}")
+        print(f"总结：{epdir / 'summary.md'}")
+    elif args.cmd == "description":
+        run([PYTHON, HERE / "description.py", "--show", args.show, "--episode", args.episode])
+    elif args.cmd == "cover":
+        run(["node", HERE / "cover.cjs", "--show", args.show, "--episode", args.episode])
+    elif args.cmd == "summary":
+        run([PYTHON, HERE / "summary.py", "--show", args.show, "--episode", args.episode])
 
 
 if __name__ == "__main__":
